@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>뮤나&안상의 10억 둥지 프로젝트</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 { font-size: 28px; margin-bottom: 10px; }
+        .header p { font-size: 14px; opacity: 0.9; }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content { grid-template-columns: 1fr; }
+            .sidebar { border-right: none; border-bottom: 1px solid #eee; }
+        }
+        
+        .sidebar {
+            background: #f8f9fa;
+            padding: 30px 20px;
+            border-right: 1px solid #eee;
+        }
+        
+        .profile-section {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .profile-section:last-child { border-bottom: none; }
+        
+        .profile-section h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .content-area {
+            padding: 30px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            overflow-x: auto;
+        }
+        
+        .tab-btn {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            color: #666;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            font-weight: 600;
+        }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .metric-card .label {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        
+        .metric-card .value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .progress-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .info-box {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+        
+        .info-box.success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .info-box.warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+        
+        .info-box.danger {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .info-box.info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+        
+        .cost-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .cost-table th,
+        .cost-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cost-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        .scenario-box {
+            background: white;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .scenario-box:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+        
+        .scenario-box h4 {
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #667eea;
+        }
+        
+        .slider-group {
+            margin: 20px 0;
+        }
+        
+        .slider-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .slider-group input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            accent-color: #667eea;
+        }
+        
+        .slider-value {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏩 뮤나 & 안상의 10억 아파트 입성 작전</h1>
+            <p>두 분의 사랑과 자산이 만나 꿈의 집으로 가는 여정</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="profile-section">
+                    <h3>👩‍💼 뮤나 (Myuna)</h3>
+                    <div class="input-group">
+                        <label>연봉 (세전)</label>
+                        <input type="number" id="m_salary" value="110000000" step="1000000" oninput="calculate()">
+                    </div>
+                    <div class="input-group">
+                        <label>모은 돈</label>
+                        <input type="number" id="m_asset" value="150000000" step="1000000" oninput="calculate()">
+                    </div>
+                    <div class="input-group">
+                        <label>회사 무이자 대출</label>
+                        <input type="number" id="m_loan" value="50000000" step="1000000" oninput="calculate()">
+                    </div>
+                </div>
+                
+                <div class="profile-section">
+                    <h3>👨‍💼 안상 (Ansang)</h3>
+                    <div class="input-group">
+                        <label>연봉 (세전)</label>
+                        <input type="number" id="a_salary" value="85000000" step="1000000" oninput="calculate()">
+                    </div>
+                    <div class="input-group">
+                        <label>모은 돈</label>
+                        <input type="number" id="a_asset" value="150000000" step="1000000" oninput="calculate()">
+                    </div>
+                    <div class="input-group">
+                        <label>회사 무이자 대출</label>
+                        <input type="number" id="a_loan" value="50000000" step="1000000" oninput="calculate()">
+                    </div>
+                </div>
+                
+                <div class="profile-section">
+                    <h3>🏠 목표 아파트</h3>
+                    <div class="input-group">
+                        <label>매매 목표가</label>
+                        <input type="number" id="target_price" value="1000000000" step="10000000" oninput="calculate()">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-area">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab(0)">📊 현재 상황판</button>
+                    <button class="tab-btn" onclick="switchTab(1)">📝 5년 저축 전략</button>
+                    <button class="tab-btn" onclick="switchTab(2)">💸 숨겨진 비용</button>
+                    <button class="tab-btn" onclick="switchTab(3)">🚀 시나리오</button>
+                </div>
+                
+                <!-- Tab 1: 현재 상황판 -->
+                <div class="tab-content active" id="tab0">
+                    <div class="metrics">
+                        <div class="metric-card">
+                            <div class="label">현재 확보된 총알</div>
+                            <div class="value" id="total_seed">0억</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="label">뮤나 월 실수령</div>
+                            <div class="value" id="m_monthly">0만원</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="label">안상 월 실수령</div>
+                            <div class="value" id="a_monthly">0만원</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box info">
+                        <strong>💡 합산 월 소득:</strong> <span id="total_monthly">0만원</span>
+                        <p style="margin-top: 8px; font-size: 14px;">두 분이 합치면 매월 통장에 이만큼 꽂힙니다!</p>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <h3 style="margin-bottom: 10px;">🚩 목표 달성률 (현재 자금 기준)</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress_bar">0%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 2: 5년 저축 전략 -->
+                <div class="tab-content" id="tab1">
+                    <h3>💎 5년(60개월) 동안의 자금 로드맵</h3>
+                    
+                    <div class="slider-group">
+                        <label>💸 월 생활비 (이자 포함) <span class="slider-value" id="living_display">300만원</span></label>
+                        <input type="range" id="living_cost" min="2000000" max="6000000" value="3000000" step="100000" oninput="updateSlider()">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>5년 내 결혼/여행 등 큰 지출 예상액</label>
+                        <input type="number" id="wedding_cost" value="30000000" step="1000000" oninput="calculate()">
+                    </div>
+                    
+                    <div id="saving_result" class="info-box success">
+                        <!-- 결과가 여기 표시됨 -->
+                    </div>
+                </div>
+                
+                <!-- Tab 3: 숨겨진 비용 -->
+                <div class="tab-content" id="tab2">
+                    <h3>🕵️ 아무도 말해주지 않는 '숨은 비용'</h3>
+                    
+                    <div class="slider-group">
+                        <label>인테리어/이사 비용 예산 <span class="slider-value" id="interior_display">5000만원</span></label>
+                        <input type="range" id="interior_cost" min="0" max="100000000" value="50000000" step="1000000" oninput="updateSlider()">
+                    </div>
+                    
+                    <table class="cost-table" id="hidden_cost_table">
+                        <thead>
+                            <tr>
+                                <th>항목</th>
+                                <th style="text-align: right;">금액</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 동적으로 채워짐 -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="info-box danger" id="total_hidden">
+                        <!-- 총 숨은 비용 -->
+                    </div>
+                    
+                    <hr style="margin: 30px 0; border: none; border-top: 2px solid #eee;">
+                    
+                    <h3>🏦 최종 대출 필요액</h3>
+                    <div id="loan_result">
+                        <!-- 대출 계산 결과 -->
+                    </div>
+                    
+                    <div class="slider-group" style="margin-top: 20px;">
+                        <label>예상 대출 금리 (%) <span class="slider-value" id="rate_display">4.0%</span></label>
+                        <input type="range" id="interest_rate" min="2.0" max="8.0" value="4.0" step="0.1" oninput="updateSlider()">
+                    </div>
+                    
+                    <div id="monthly_payment_result" class="info-box info">
+                        <!-- 월 상환액 -->
+                    </div>
+                </div>
+                
+                <!-- Tab 4: 시나리오 -->
+                <div class="tab-content" id="tab3">
+                    <h3>🎲 What If? 시나리오 분석</h3>
+                    <p style="color: #666; margin-bottom: 20px;">삶은 예측 불가능하죠. 변수에 따른 결과를 확인해보세요.</p>
+                    
+                    <div class="scenario-box">
+                        <h4>📉 시나리오 A: 금리가 폭등한다면? (6.5%)</h4>
+                        <div id="scenario_a"></div>
+                    </div>
+                    
+                    <div class="scenario-box">
+                        <h4>📈 시나리오 B: 연봉이 매년 3%씩 오른다면?</h4>
+                        <div id="scenario_b"></div>
+                    </div>
+                    
+                    <hr style="margin: 30px 0; border: none; border-top: 2px solid #eee;">
+                    
+                    <h3>❤️ 뮤나 & 안상을 위한 행동 강령</h3>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="check1" onchange="checkAll()">
+                        <label for="check1">공동 통장(데이트/생활비) 개설하기</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="check2" onchange="checkAll()">
+                        <label for="check2">매월 마지막 주 '가계부 결산의 날' 지정하기</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="check3" onchange="checkAll()">
+                        <label for="check3">인센티브/보너스는 100% 저축하기</label>
+                    </div>
+                    
+                    <div id="final_message" class="info-box success" style="display: none; margin-top: 20px;">
+                        <strong>🎉 완벽합니다!</strong><br>
+                        이대로만 하시면 10억 아파트는 시간문제입니다!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let globalData = {};
+        
+        function switchTab(index) {
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.tab-content').forEach((content, i) => {
+                content.classList.toggle('active', i === index);
+            });
+            calculate();
+        }
+        
+        function calcNetIncome(salary) {
+            let ratio;
+            if (salary > 100000000) ratio = 0.76;
+            else if (salary > 80000000) ratio = 0.80;
+            else ratio = 0.83;
+            return (salary * ratio) / 12;
+        }
+        
+        function formatMoney(num, unit = '만원') {
+            if (unit === '억') {
+                return (num / 100000000).toFixed(2) + '억';
+            }
+            return (num / 10000).toLocaleString() + unit;
+        }
+        
+        function updateSlider() {
+            const living = document.getElementById('living_cost').value;
+            const interior = document.getElementById('interior_cost').value;
+            const rate = document.getElementById('interest_rate').value;
+            
+            document.getElementById('living_display').textContent = formatMoney(living);
+            document.getElementById('interior_display').textContent = formatMoney(interior);
+            document.getElementById('rate_display').textContent = rate + '%';
+            
+            calculate();
+        }
+        
+        function calculate() {
+            // 입력값 가져오기
+            const m_salary = parseFloat(document.getElementById('m_salary').value) || 0;
+            const m_asset = parseFloat(document.getElementById('m_asset').value) || 0;
+            const m_loan = parseFloat(document.getElementById('m_loan').value) || 0;
+            
+            const a_salary = parseFloat(document.getElementById('a_salary').value) || 0;
+            const a_asset = parseFloat(document.getElementById('a_asset').value) || 0;
+            const a_loan = parseFloat(document.getElementById('a_loan').value) || 0;
+            
+            const target_price = parseFloat(document.getElementById('target_price').value) || 0;
+            const living_cost = parseFloat(document.getElementById('living_cost').value) || 0;
+            const wedding_cost = parseFloat(document.getElementById('wedding_cost').value) || 0;
+            const interior_cost = parseFloat(document.getElementById('interior_cost').value) || 0;
+            const interest_rate = parseFloat(document.getElementById('interest_rate').value) || 0;
+            
+            // 계산
+            const m_net_monthly = calcNetIncome(m_salary);
+            const a_net_monthly = calcNetIncome(a_salary);
+            const total_net_monthly = m_net_monthly + a_net_monthly;
+            const total_seed_money = m_asset + a_asset + m_loan + a_loan;
+            
+            // Tab 1: 현재 상황판
+            document.getElementById('total_seed').textContent = formatMoney(total_seed_money, '억');
+            document.getElementById('m_monthly').textContent = formatMoney(m_net_monthly);
+            document.getElementById('a_monthly').textContent = formatMoney(a_net_monthly);
+            document.getElementById('total_monthly').textContent = formatMoney(total_net_monthly);
+            
+            const progress = (total_seed_money / target_price) * 100;
+            const progressBar = document.getElementById('progress_bar');
+            progressBar.style.width = Math.min(progress, 100) + '%';
+            progressBar.textContent = progress.toFixed(1) + '%';
+            
+            // Tab 2: 5년 저축 전략
+            const monthly_saving = total_net_monthly - living_cost;
+            const total_saving_5y = (monthly_saving * 60) - wedding_cost;
+            
+            let grade, gradeClass;
+            if (living_cost <= 3000000) {
+                grade = "🌟 [신(God) 등급] 숨만 쉬고 모으시네요!";
+                gradeClass = "success";
+            } else if (living_cost <= 4500000) {
+                grade = "👍 [우수 등급] 현실적이고 균형 잡힌 관리입니다.";
+                gradeClass = "warning";
+            } else {
+                grade = "🚨 [위험 등급] 소비를 조금 더 줄여야 합니다.";
+                gradeClass = "danger";
+            }
+            
+            document.getElementById('saving_result').className = 'info-box ' + gradeClass;
+            document.getElementById('saving_result').innerHTML = `
+                <h3 style="margin-bottom: 10px;">💰 월 저축 가능액: ${formatMoney(monthly_saving)}</h3>
+                <p style="margin-bottom: 15px;">${grade}</p>
+                <hr style="margin: 15px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+                <p><strong>5년 뒤 모이는 돈 (예상 큰 지출 제외):</strong></p>
+                <p style="font-size: 28px; color: #667eea; font-weight: 700; margin-top: 10px;">${formatMoney(total_saving_5y, '억')}</p>
+                <p style="font-size: 13px; color: #666; margin-top: 10px;">※ 단순 현금 적립 기준 (연 3~4% 예적금 투자 시 +@ 발생 가능)</p>
+            `;
+            
+            // Tab 3: 숨겨진 비용
+            const tax_cost = target_price * 0.035;
+            const broker_cost = target_price * 0.005;
+            const total_hidden_cost = tax_cost + broker_cost + interior_cost;
+            
+            document.getElementById('hidden_cost_table').innerHTML = `
+                <thead>
+                    <tr>
+                        <th>항목</th>
+                        <th style="text-align: right;">금액</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>취득세(약 3.5%)</td>
+                        <td style="text-align: right;">${formatMoney(tax_cost)}</td>
+                    </tr>
+                    <tr>
+                        <td>중개수수료(0.5%)</td>
+                        <td style="text-align: right;">${formatMoney(broker_cost)}</td>
+                    </tr>
+                    <tr>
+                        <td>인테리어/이사</td>
+                        <td style="text-align: right;">${formatMoney(interior_cost)}</td>
+                    </tr>
+                    <tr style="font-weight: 600; background: #f8f9fa;">
+                        <td>합계</td>
+                        <td style="text-align: right;">${formatMoney(total_hidden_cost)}</td>
+                    </tr>
+                </tbody>
+            `;
+            
+            document.getElementById('total_hidden').innerHTML = `
+                <strong>😱 아파트 값 외에 약 ${formatMoney(total_hidden_cost)}의 현금이 추가로 필요합니다!</strong>
+            `;
+            
+            // 최종 대출 필요액
+            const final_needed = (target_price + total_hidden_cost) - (total_seed_money + total_saving_5y);
+            
+            if (final_needed > 0) {
+                document.getElementById('loan_result').innerHTML = `
+                    <div class="info-box warning">
+                        <p>5년 뒤, 부족한 자금(대출 필요액)은</p>
+                        <p style="font-size: 24px; font-weight: 700; margin-top: 10px;">${formatMoney(final_needed, '억')}</p>
+                    </div>
+                `;
+                
+                // 대출 상환액 계산 (30년 원리금균등)
+                const monthly_rate = (interest_rate / 12 / 100);
+                const months = 360;
+                const monthly_pay = final_needed * (monthly_rate * Math.pow(1+monthly_rate, months)) / (Math.pow(1+monthly_rate, months) - 1);
+                const dsr_ratio = (monthly_pay * 12) / (m_salary + a_salary) * 100;
+                
+                document.getElementById('monthly_payment_result').innerHTML = `
+                    <h4 style="margin-bottom: 10px;">📊 주택담보대출 시뮬레이션 (30년 만기 원리금균등)</h4>
+                    <p><strong>매월 갚아야 할 원리금:</strong></p>
+                    <p style="font-size: 28px; color: #667eea; font-weight: 700; margin: 10px 0;">${formatMoney(monthly_pay)}</p>
+                    <p style="font-size: 13px; color: #666;">예상 DSR: ${dsr_ratio.toFixed(1)}% (40% 이내가 안전)</p>
+                `;
+                
+                // 시나리오 A: 금리 폭등
+                const bad_rate = 0.065 / 12;
+                const bad_pay = final_needed * (bad_rate * Math.pow(1+bad_rate, 360)) / (Math.pow(1+bad_rate, 360) - 1);
+                const diff = bad_pay - monthly_pay;
+                
+                document.getElementById('scenario_a').innerHTML = `
+                    <p>월 상환액이 <strong style="color: #dc3545;">${formatMoney(bad_pay)}</strong>로 증가합니다.</p>
+                    <p style="margin-top: 8px;">기본 시나리오 대비 <strong>+${formatMoney(diff)}</strong> 더 내야 합니다.</p>
+                `;
+                
+                globalData.monthly_pay = monthly_pay;
+            } else {
+                document.getElementById('loan_result').innerHTML = `
+                    <div class="info-box success">
+                        <h3>🎉 축하합니다!</h3>
+                        <p style="margin-top: 10px;">대출 없이 구매 가능합니다! (Over-funding)</p>
+                    </div>
+                `;
+                document.getElementById('monthly_payment_result').innerHTML = '';
+                document.getElementById('scenario_a').innerHTML = '<p>대출이 필요 없어 해당 시나리오는 적용되지 않습니다.</p>';
+            }
+            
+            // 시나리오 B: 연봉 상승
+            const future_salary_m = m_salary * Math.pow(1.03, 5);
+            const future_salary_a = a_salary * Math.pow(1.03, 5);
+            const future_total_net = calcNetIncome(future_salary_m) + calcNetIncome(future_salary_a);
+            
+            document.getElementById('scenario_b').innerHTML = `
+                <p>5년 뒤 두 분의 월 실수령액 합계는 약 <strong style="color: #28a745;">${formatMoney(future_total_net)}</strong>이 됩니다.</p>
+                <p style="margin-top: 8px;">대출 상환 여력이 훨씬 좋아집니다!</p>
+            `;
+        }
+        
+        function checkAll() {
+            const check1 = document.getElementById('check1').checked;
+            const check2 = document.getElementById('check2').checked;
+            const check3 = document.getElementById('check3').checked;
+            
+            if (check1 && check2 && check3) {
+                document.getElementById('final_message').style.display = 'block';
+            } else {
+                document.getElementById('final_message').style.display = 'none';
+            }
+        }
+        
+        // 초기 계산
+        calculate();
+    </script>
+</body>
+</html>
